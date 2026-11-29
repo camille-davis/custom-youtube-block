@@ -4,9 +4,12 @@
  * Plugin URI: https://github.com/camilledavis/custom-youtube-block
  * Description: Adds customizable options to YouTube embed blocks.
  * Version: 1.2.0
+ * Requires at least: 6.2
  * Author: Camille Davis
  * License: GPL-2.0-or-later
  * Text Domain: custom-youtube-block
+ *
+ * @package Custom_YouTube_Block
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -65,4 +68,3 @@ class Custom_YouTube_Block {
 }
 
 new Custom_YouTube_Block();
-

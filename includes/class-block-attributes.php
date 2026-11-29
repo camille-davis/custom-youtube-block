@@ -35,15 +35,17 @@ class Custom_YouTube_Block_Attributes {
 			return $settings;
 		}
 
-		$attributes = Custom_YouTube_Block_Feature_Registry::get_feature_keys();
-		foreach ( $attributes as $attr ) {
-			$settings['attributes'][ $attr ] = array(
-				'type'    => 'boolean',
-				'default' => false,
-			);
-		}
+		$settings['attributes'] = array_merge(
+			$settings['attributes'] ?? array(),
+			array_fill_keys(
+				Custom_YouTube_Block_Feature_Registry::get_feature_keys(),
+				array(
+					'type'    => 'boolean',
+					'default' => false,
+				)
+			)
+		);
 
 		return $settings;
 	}
 }
-

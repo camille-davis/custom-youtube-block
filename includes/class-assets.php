@@ -37,7 +37,7 @@ class Custom_YouTube_Block_Assets {
 	 * @param string $plugin_file Plugin file path.
 	 */
 	public function __construct( $version, $plugin_file ) {
-		$this->version = $version;
+		$this->version     = $version;
 		$this->plugin_file = $plugin_file;
 	}
 
@@ -45,10 +45,10 @@ class Custom_YouTube_Block_Assets {
 	 * Initialize the class
 	 */
 	public function init() {
-		// Editor assets
+		// Editor assets.
 		add_action( 'enqueue_block_editor_assets', array( $this, 'enqueue_editor_assets' ) );
 
-		// Frontend assets - two-stage detection
+		// Frontend assets: two-stage detection.
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_frontend_assets_early' ) );
 		add_action( 'wp_print_scripts', array( $this, 'enqueue_frontend_assets_late' ) );
 	}
@@ -138,4 +138,3 @@ class Custom_YouTube_Block_Assets {
 		return ! empty( $blocks ) && Custom_YouTube_Block_Helper::check_blocks_for_youtube_with_attributes( $blocks, Custom_YouTube_Block_Feature_Registry::get_feature_keys() );
 	}
 }
-

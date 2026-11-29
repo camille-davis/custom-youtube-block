@@ -28,7 +28,7 @@ class Custom_YouTube_Block_Helper {
 		}
 
 		return ( ! empty( $attrs['providerNameSlug'] ) && 'youtube' === $attrs['providerNameSlug'] ) ||
-		       ( ! empty( $attrs['url'] ) && is_string( $attrs['url'] ) && ( false !== strpos( $attrs['url'], 'youtube.com' ) || false !== strpos( $attrs['url'], 'youtu.be' ) ) );
+				( ! empty( $attrs['url'] ) && is_string( $attrs['url'] ) && ( false !== strpos( $attrs['url'], 'youtube.com' ) || false !== strpos( $attrs['url'], 'youtu.be' ) ) );
 	}
 
 	/**
@@ -84,4 +84,3 @@ class Custom_YouTube_Block_Helper {
 		return false;
 	}
 }
-

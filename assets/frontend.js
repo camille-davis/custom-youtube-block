@@ -82,6 +82,7 @@
 		wrapper.style.width = '100%';
 
 		let currentBreakpoint = null;
+		let requestId = 0;
 
 		const getWrapperWidth = () => wrapper.getBoundingClientRect().width;
 
@@ -101,6 +102,8 @@
 			const width = getWrapperWidth();
 			if (width <= 0) return;
 
+			const id = ++requestId;
+
 			const params = new URLSearchParams({
 				url: url,
 				maxwidth: width,
@@ -111,7 +114,7 @@
 				.then((data) => data.html || null)
 				.catch((err) => { console.warn('oEmbed fetch failed:', err); return null; })
 				.then((html) => {
-					if (!html) return;
+					if (!html || id !== requestId) return;
 
 					const temp = document.createElement('div');
 					temp.innerHTML = html;
@@ -163,7 +166,7 @@
 
 	document.addEventListener('DOMContentLoaded', () => {
 		document.querySelectorAll('.has-fullwidth-youtube').forEach(processFullwidthEmbed);
-		document.querySelectorAll('[class*="has-"][class*="-youtube"]:not(.has-fullwidth-youtube)').forEach(processCustomParamsEmbed);
+		document.querySelectorAll('.has-custom-youtube:not(.has-fullwidth-youtube)').forEach(processCustomParamsEmbed);
 	});
 
 })();

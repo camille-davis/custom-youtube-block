@@ -20,5 +20,5 @@ Adds customizable options to YouTube embed blocks in the Gutenberg editor.
 
 ## Requirements
 
-- WordPress 5.0 or higher
+- WordPress 6.2 or higher
 - Gutenberg editor enabled

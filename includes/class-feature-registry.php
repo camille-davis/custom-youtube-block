@@ -24,35 +24,35 @@ class Custom_YouTube_Block_Feature_Registry {
 	 */
 	public static function get_features() {
 		return array(
-			'fullwidth' => array(
-				'slug' => 'fullwidth',
+			'fullwidth'          => array(
+				'slug'  => 'fullwidth',
 				'label' => __( 'Fullwidth', 'custom-youtube-block' ),
-				'help' => __( '', 'custom-youtube-block' ),
+				'help'  => '',
 			),
-			'autoplay' => array(
-				'slug' => 'autoplay',
+			'autoplay'           => array(
+				'slug'  => 'autoplay',
 				'label' => __( 'Autoplay', 'custom-youtube-block' ),
-				'help' => __( 'Note: Video will be muted. Autoplay is skipped for visitors who prefer reduced motion.', 'custom-youtube-block' ),
+				'help'  => __( 'Note: Video will be muted. Autoplay is skipped for visitors who prefer reduced motion.', 'custom-youtube-block' ),
 			),
-			'loop' => array(
-				'slug' => 'loop',
+			'loop'               => array(
+				'slug'  => 'loop',
 				'label' => __( 'Loop Video', 'custom-youtube-block' ),
-				'help' => __( '', 'custom-youtube-block' ),
+				'help'  => '',
 			),
-			'hideControls' => array(
-				'slug' => 'hide-controls',
+			'hideControls'       => array(
+				'slug'  => 'hide-controls',
 				'label' => __( 'Hide Controls', 'custom-youtube-block' ),
-				'help' => __( '', 'custom-youtube-block' ),
+				'help'  => '',
 			),
-			'hideRelatedVideos' => array(
-				'slug' => 'hide-related-videos',
+			'hideRelatedVideos'  => array(
+				'slug'  => 'hide-related-videos',
 				'label' => __( 'Hide Related Videos', 'custom-youtube-block' ),
-				'help' => __( 'Hide related video thumbnails at the end of the video. (Related videos may still appear on pause.)', 'custom-youtube-block' ),
+				'help'  => __( 'Hide related video thumbnails at the end of the video. (Related videos may still appear on pause.)', 'custom-youtube-block' ),
 			),
 			'disableInteraction' => array(
-				'slug' => 'disable-interaction',
+				'slug'  => 'disable-interaction',
 				'label' => __( 'Disable Interaction', 'custom-youtube-block' ),
-				'help' => __( 'Prevent all mouse and keyboard interactions with the video player.', 'custom-youtube-block' ),
+				'help'  => __( 'Prevent all mouse and keyboard interactions with the video player.', 'custom-youtube-block' ),
 			),
 		);
 	}
@@ -73,7 +73,7 @@ class Custom_YouTube_Block_Feature_Registry {
 	 */
 	public static function get_feature_map() {
 		$features = self::get_features();
-		$map = array();
+		$map      = array();
 		foreach ( $features as $key => $config ) {
 			$map[ $key ] = $config['slug'];
 		}
@@ -89,15 +89,14 @@ class Custom_YouTube_Block_Feature_Registry {
 	 */
 	public static function get_js_config() {
 		$features = self::get_features();
-		$config = array();
+		$config   = array();
 		foreach ( $features as $key => $data ) {
 			$config[] = array(
-				'key' => $key,
+				'key'   => $key,
 				'label' => $data['label'],
-				'help' => $data['help'],
+				'help'  => $data['help'],
 			);
 		}
 		return $config;
 	}
 }
-

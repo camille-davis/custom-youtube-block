@@ -44,16 +44,18 @@ class Custom_YouTube_Block_Renderer {
 			return $block_content;
 		}
 
-		$attrs = $block['attrs'];
+		$attrs       = $block['attrs'];
 		$feature_map = Custom_YouTube_Block_Feature_Registry::get_feature_map();
 
-		$classes = array();
-		$data_attrs = array();
+		$classes    = array();
+		$attributes = array();
 		foreach ( $feature_map as $key => $slug ) {
-			if ( ! empty( $attrs[ $key ] ) ) {
-				$classes[] = 'has-' . $slug . '-youtube';
-				$data_attrs[] = 'data-' . $slug . '="true"';
+			if ( empty( $attrs[ $key ] ) ) {
+				continue;
 			}
+
+			$classes[]                     = 'has-' . $slug . '-youtube';
+			$attributes[ 'data-' . $slug ] = 'true';
 		}
 
 		if ( empty( $classes ) ) {
@@ -62,16 +64,28 @@ class Custom_YouTube_Block_Renderer {
 
 		self::$found_custom_youtube = true;
 
-		$class_string = implode( ' ', $classes );
-		$data_string = ' ' . implode( ' ', $data_attrs );
-		$block_content = preg_replace(
-			'/(<figure[^>]*class="[^"]*wp-block-embed[^"]*)(")/',
-			'$1 ' . esc_attr( $class_string ) . '$2' . $data_string,
-			$block_content,
-			1
+		$processor = new WP_HTML_Tag_Processor( $block_content );
+		$found     = $processor->next_tag(
+			array(
+				'tag_name'   => 'FIGURE',
+				'class_name' => 'wp-block-embed',
+			)
 		);
 
-		return $block_content;
+		if ( ! $found ) {
+			return $block_content;
+		}
+
+		$classes[] = 'has-custom-youtube';
+		foreach ( $classes as $class ) {
+			$processor->add_class( $class );
+		}
+
+		foreach ( $attributes as $name => $value ) {
+			$processor->set_attribute( $name, $value );
+		}
+
+		return $processor->get_updated_html();
 	}
 
 	/**
@@ -83,4 +97,3 @@ class Custom_YouTube_Block_Renderer {
 		return self::$found_custom_youtube;
 	}
 }
-

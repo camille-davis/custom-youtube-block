@@ -46,7 +46,7 @@ class Custom_YouTube_Block_REST_API {
 		}
 
 		$controller = new WP_oEmbed_Controller();
-		$response = $controller->get_proxy_item( $request );
+		$response   = $controller->get_proxy_item( $request );
 
 		if ( ! is_wp_error( $response ) ) {
 			return rest_ensure_response( $response );
@@ -55,4 +55,3 @@ class Custom_YouTube_Block_REST_API {
 		return $result;
 	}
 }
-
