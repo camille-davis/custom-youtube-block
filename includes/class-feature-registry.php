@@ -32,7 +32,7 @@ class Custom_YouTube_Block_Feature_Registry {
 			'autoplay' => array(
 				'slug' => 'autoplay',
 				'label' => __( 'Autoplay', 'custom-youtube-block' ),
-				'help' => __( 'Note: Video will be muted.', 'custom-youtube-block' ),
+				'help' => __( 'Note: Video will be muted. Autoplay is skipped for visitors who prefer reduced motion.', 'custom-youtube-block' ),
 			),
 			'loop' => array(
 				'slug' => 'loop',

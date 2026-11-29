@@ -18,10 +18,13 @@
 
 	const getDataAttribute = (embedBlock, attr) => embedBlock.getAttribute(attr) === 'true';
 
+	const prefersReducedMotion = () =>
+		!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
 	const applyYouTubeParams = (src, embedBlock) => {
 		if (!src) return src;
 		const url = new URL(src);
-		if (getDataAttribute(embedBlock, 'data-autoplay')) {
+		if (getDataAttribute(embedBlock, 'data-autoplay') && !prefersReducedMotion()) {
 			url.searchParams.set('autoplay', '1');
 			url.searchParams.set('mute', '1');
 		}

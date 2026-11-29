@@ -3,7 +3,7 @@
  * Plugin Name: Custom Youtube Block
  * Plugin URI: https://github.com/camilledavis/custom-youtube-block
  * Description: Adds customizable options to YouTube embed blocks.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: Camille Davis
  * License: GPL-2.0-or-later
  * Text Domain: custom-youtube-block
@@ -21,7 +21,7 @@ class Custom_YouTube_Block {
 	/**
 	 * Plugin version
 	 */
-	const VERSION = '1.1.0';
+	const VERSION = '1.2.0';
 
 	/**
 	 * Plugin file path
